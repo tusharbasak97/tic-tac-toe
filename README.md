@@ -1,3 +1,8 @@
+<!-- Epic Header -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=gradient&customColorList=12&text=Tic%20Tac%20Toe&fontColor=fff&fontSize=35&animation=fadeIn&fontAlignY=35&desc=Glassmorphic%20Unbeatable%20Minimax%20AI%20Game&descAlignY=55&descSize=15" alt="Header"/>
+</div>
+
 # 🎮 Tic Tac Toe
 
 A beautiful, responsive Tic Tac Toe game with AI opponent, featuring modern glassmorphism design and smooth animations.
@@ -19,7 +24,7 @@ A beautiful, responsive Tic Tac Toe game with AI opponent, featuring modern glas
 
 ## 🚀 Demo
 
-[🔗 Play the Game](https://tusharbasak97.github.io/tic-tac-toe)
+[🔗 Play the Game](https://tusharbasak97.github.io/tic-tac-toe/)
 
 ## 🎯 How to Play
 
@@ -88,6 +93,8 @@ tic-tac-toe/
 ├── index.html          # Main HTML file
 ├── style.css           # Styling and animations
 ├── script.js           # Game logic and AI
+├── logo.png            # Favicon and social preview icon
+├── web.gif             # Demo animation preview
 ├── README.md           # Project documentation
 └── LICENSE             # MIT License
 ```
@@ -126,8 +133,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 👨‍💻 Author
 
 **Tushar Basak**
+- Portfolio: [tusharbasak.vercel.app](https://tusharbasak.vercel.app/)
+- Link in Bio: [tusharbasak97.github.io/link-in-bio-website-dark](https://tusharbasak97.github.io/link-in-bio-website-dark/)
+- LinkedIn: [linkedin.com/in/tusharbasak97](https://www.linkedin.com/in/tusharbasak97/)
 - GitHub: [@tusharbasak97](https://github.com/tusharbasak97)
-- Email: tushar.basak9936@example.com
+- Email: tusharbasak97@gmail.com
 
 ## 🙏 Acknowledgments
 
@@ -140,3 +150,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **© 2025 Tushar Basak. All rights reserved.**
 
 *Made with ❤️ and modern web technologies*
+
+<!-- Epic Footer -->
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12&height=100&section=footer&animation=twinkling" alt="Footer"/>
+</div>

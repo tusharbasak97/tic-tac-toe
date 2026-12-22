@@ -6,6 +6,7 @@ const loader = document.getElementById("loader");
 let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameIsActive = true;
+let computerMoveTimeout = null;
 
 // All possible winning combinations
 const winPatterns = [
@@ -52,7 +53,7 @@ function switchPlayer() {
   } else {
     currentPlayer = "X";
   }
-  showStatusMessage(`It is ${currentPlayer}'s turn`);
+  showStatusMessage(`It's ${currentPlayer}'s turn`);
 }
 
 function endGame(message) {
@@ -62,7 +63,7 @@ function endGame(message) {
 
 function checkGameResult() {
   if (checkWin()) {
-    endGame(`Player ${currentPlayer} win!`);
+    endGame(`Player ${currentPlayer} wins!`);
   } else if (checkDraw()) {
     endGame("It's a draw!");
   } else {
@@ -85,19 +86,20 @@ function onCellClick(event) {
 
   if (gameIsActive) {
     showLoader(true);
-    setTimeout(computerMove, 900);
+    computerMoveTimeout = setTimeout(computerMove, 900);
   }
 }
 
-function minimax(newBoard, player) {
+function minimax(boardState, player, depth = 0) {
+  const newBoard = [...boardState];
   const availableSpots = newBoard
     .map((cell, index) => (cell === "" ? index : null))
     .filter((val) => val !== null);
 
   if (checkWinPlayer(newBoard, "X")) {
-    return { score: -10 };
+    return { score: depth - 10 };
   } else if (checkWinPlayer(newBoard, "O")) {
-    return { score: 10 };
+    return { score: 10 - depth };
   } else if (availableSpots.length === 0) {
     return { score: 0 };
   }
@@ -109,10 +111,10 @@ function minimax(newBoard, player) {
     newBoard[availableSpots[i]] = player;
 
     if (player === "O") {
-      const result = minimax(newBoard, "X");
+      const result = minimax(newBoard, "X", depth + 1);
       move.score = result.score;
     } else {
-      const result = minimax(newBoard, "O");
+      const result = minimax(newBoard, "O", depth + 1);
       move.score = result.score;
     }
 
@@ -156,8 +158,13 @@ function findBestMove() {
 }
 
 function computerMove() {
+  computerMoveTimeout = null;
+  if (!gameIsActive) return;
   const bestMove = findBestMove();
-  if (bestMove === undefined) return;
+  if (bestMove === undefined) {
+    showLoader(false);
+    return;
+  }
 
   const cellElement = document.querySelector(`[data-index='${bestMove}']`);
   playTurn(cellElement, bestMove);
@@ -176,6 +183,12 @@ function showLoader(show) {
 }
 
 function resetGame() {
+  if (computerMoveTimeout) {
+    clearTimeout(computerMoveTimeout);
+    computerMoveTimeout = null;
+  }
+  showLoader(false);
+
   board = ["", "", "", "", "", "", "", "", ""];
   currentPlayer = "X";
   gameIsActive = true;
