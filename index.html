@@ -3,46 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Play Tic Tac Toe against an unbeatable Minimax AI opponent with modern glassmorphism UI and responsive design." />
+    <meta name="description" content="Play Tic Tac Toe against an unbeatable Minimax AI on a tactile 3D frosted-glass board with responsive keyboard and touch controls." />
     <meta name="author" content="Tushar Basak" />
     <link rel="canonical" href="https://tusharbasak97.github.io/tic-tac-toe/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tusharbasak97.github.io/tic-tac-toe/" />
     <meta property="og:title" content="Tic Tac Toe | Tushar Basak" />
-    <meta property="og:description" content="Play Tic Tac Toe against an unbeatable Minimax AI opponent with modern glassmorphism UI." />
+    <meta property="og:description" content="Play Tic Tac Toe against an unbeatable Minimax AI on a tactile 3D frosted-glass board with responsive keyboard and touch controls." />
     <meta property="og:image" content="https://tusharbasak97.github.io/tic-tac-toe/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tic Tac Toe | Tushar Basak" />
-    <meta name="twitter:description" content="Play Tic Tac Toe against an unbeatable Minimax AI opponent with modern glassmorphism UI." />
+    <meta name="twitter:description" content="Play Tic Tac Toe against an unbeatable Minimax AI on a tactile 3D frosted-glass board with responsive keyboard and touch controls." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/png" href="logo.png" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
     <title>Tushar Basak | Tic Tac Toe</title>
   </head>
   <body>
-    <div id="game">
-      <h1>Tic Tac Toe</h1>
-      <div class="board">
-        <div class="cell" data-index="0"></div>
-        <div class="cell" data-index="1"></div>
-        <div class="cell" data-index="2"></div>
-        <div class="cell" data-index="3"></div>
-        <div class="cell" data-index="4"></div>
-        <div class="cell" data-index="5"></div>
-        <div class="cell" data-index="6"></div>
-        <div class="cell" data-index="7"></div>
-        <div class="cell" data-index="8"></div>
-      </div>
-      <div id="status"></div>
-      <div id="loader" class="hidden"></div>
-      <button id="resetBtn">Reset Game</button>
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-cyan"></span>
+      <span class="orb orb-sapphire"></span>
+      <span class="orb orb-coral"></span>
     </div>
-    <div class="footer">© <span id="currentYear"></span> | Designed by <a href="https://tusharbasak97.github.io/link-in-bio-website-dark/" target="_blank" rel="noopener noreferrer" class="designer-link">Tushar Basak</a></div>
+
+    <main id="game">
+      <header class="game-header">
+        <h1>Tic Tac Toe</h1>
+      </header>
+
+      <div class="board-stage">
+        <div class="board-wrap" id="boardWrap">
+          <div class="slab-edge" aria-hidden="true"></div>
+          <div class="slab-sheen" aria-hidden="true"></div>
+          <div class="board" role="grid" aria-label="Tic Tac Toe board">
+            <button type="button" class="cell" data-index="0" aria-label="Cell 1, empty"></button>
+            <button type="button" class="cell" data-index="1" aria-label="Cell 2, empty"></button>
+            <button type="button" class="cell" data-index="2" aria-label="Cell 3, empty"></button>
+            <button type="button" class="cell" data-index="3" aria-label="Cell 4, empty"></button>
+            <button type="button" class="cell" data-index="4" aria-label="Cell 5, empty"></button>
+            <button type="button" class="cell" data-index="5" aria-label="Cell 6, empty"></button>
+            <button type="button" class="cell" data-index="6" aria-label="Cell 7, empty"></button>
+            <button type="button" class="cell" data-index="7" aria-label="Cell 8, empty"></button>
+            <button type="button" class="cell" data-index="8" aria-label="Cell 9, empty"></button>
+          </div>
+          <svg
+            id="winLine"
+            class="win-line hidden"
+            viewBox="0 0 300 300"
+            aria-hidden="true"
+          >
+            <line id="winLineGlow" x1="0" y1="0" x2="0" y2="0" />
+            <line id="winLineCore" x1="0" y1="0" x2="0" y2="0" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="status-slot">
+        <div id="status" role="status" aria-live="polite" data-tone="X"></div>
+        <div id="loader" class="hidden" role="status" aria-label="AI is thinking"></div>
+      </div>
+
+      <button type="button" id="resetBtn">Reset Game</button>
+    </main>
+
+    <footer class="footer">
+      © <span id="currentYear"></span> | Designed by
+      <a
+        href="https://tusharbasak97.github.io/link-in-bio-website-dark/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="designer-link"
+      >Tushar Basak</a>
+    </footer>
   </body>
 </html>
